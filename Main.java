@@ -5,10 +5,33 @@ public class Main {
     static int studentCount = 0;
     static GradeManager manager = new GradeManager();
     
+    
 
     public static void main(String[] args) {
-        addStudent();
-        viewStudents();
+        boolean running = true;
+
+        while (running) {
+
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("======Student Grade Manager========\n\n     [1] Add Student\n     [2] View Students\n     [3] Exit\n");
+        int menuChoice = scanner.nextInt();
+
+        switch (menuChoice) {
+            case 1:
+                addStudent();
+                break;
+            case 2:
+                viewStudents();
+                break;
+            case 3:
+                running = false;
+                System.out.println("Goodbye");
+                break;
+            default:
+                System.out.println("Invalid option.");
+
+        }
+        }
     }
     
     public static void addStudent() {
@@ -24,7 +47,7 @@ public class Main {
         }
         int grade = scanner.nextInt();
 
-        manager.addStudent(name, grade);       
+        manager.addStudent(name, grade);  
     }
 
     public static void viewStudents() {

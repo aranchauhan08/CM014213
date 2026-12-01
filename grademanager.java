@@ -24,4 +24,12 @@ public class GradeManager {
             );
         }
     }
+    
+
+    public void searchStudent(String searchName) {
+        boolean found = false;
+        for (int i = 0; i < studentCount; i++) {
+            if (student[i].getName())
+        }
+    }
 }
