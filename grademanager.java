@@ -1,3 +1,27 @@
+
 public class GradeManager {
     
+    private Student[] students = new Student[100];
+    private int studentCount = 0;
+
+    public void addStudent(String name, int grade){
+
+
+        students[studentCount] = new Student(name, grade);
+        studentCount++;
+
+        System.out.println("Student added successfully");
+    }
+
+    public void viewStudents() {
+        System.out.println("\nCurrent Students: ");
+
+        for (int i = 0; i < studentCount; i++) {
+            System.out.println(
+                students[i].getName()
+                + " - "
+                + students[i].getGrade()
+            );
+        }
+    }
 }
