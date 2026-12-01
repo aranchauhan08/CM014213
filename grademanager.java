@@ -1,3 +1,3 @@
-public class grademanager {
+public class GradeManager {
     
 }
