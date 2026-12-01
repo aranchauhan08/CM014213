@@ -44,4 +44,15 @@ public class GradeManager {
             System.out.println("Student not found.");
         }
     }
+
+    public void averageGrade() {
+        System.out.println("\nAverage Grade:");
+        float average = 0;
+        for (int i = 0; i < studentCount; i++) {
+            average = average + students[i].getGrade();
+        average = average / studentCount;
+        }
+        System.out.println(average);
+
+    }
 }
