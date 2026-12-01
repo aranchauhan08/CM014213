@@ -29,7 +29,19 @@ public class GradeManager {
     public void searchStudent(String searchName) {
         boolean found = false;
         for (int i = 0; i < studentCount; i++) {
-            if (student[i].getName())
+            if (students[i].getName().equalsIgnoreCase(searchName)) {
+                System.out.println("\nStudent Found:");
+                System.out.println(
+                    students[i].getName()
+                    + " - "
+                    + students[i].getGrade()
+                );
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            System.out.println("Student not found.");
         }
     }
 }

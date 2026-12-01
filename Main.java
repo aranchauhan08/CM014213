@@ -13,7 +13,7 @@ public class Main {
         while (running) {
 
         Scanner scanner = new Scanner(System.in);
-        System.out.print("======Student Grade Manager========\n\n     [1] Add Student\n     [2] View Students\n     [3] Exit\n");
+        System.out.print("======Student Grade Manager========\n\n     [1] Add Student\n     [2] View Students\n     [3] Search Student\n     [3] Exit\n");
         int menuChoice = scanner.nextInt();
 
         switch (menuChoice) {
@@ -24,6 +24,9 @@ public class Main {
                 viewStudents();
                 break;
             case 3:
+                searchStudent();
+                break;
+            case 4:
                 running = false;
                 System.out.println("Goodbye");
                 break;
@@ -52,5 +55,13 @@ public class Main {
 
     public static void viewStudents() {
         manager.viewStudents();
+    }
+
+    public static void searchStudent() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter student name to search: ");
+        String searchName = scanner.nextLine();
+
+        manager.searchStudent(searchName);
     }
 }
