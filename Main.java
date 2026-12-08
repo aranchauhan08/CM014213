@@ -13,7 +13,7 @@ public class Main {
         while (running) {
 
         Scanner scanner = new Scanner(System.in);
-        System.out.print("======Student Grade Manager========\n\n     [1] Add Student\n     [2] View Students\n     [3] Search Student\n     [4] Average Grade\n     [5] Exit\n");
+        System.out.print("======Student Grade Manager========\n\n     [1] Add Student\n     [2] View Students\n     [3] Search Student\n     [4] Average Grade\n     [5] Highest Grade\n     [6] Lowest Grade\n     [7] Pass/Fail Report\n     [8] Exit");
         int menuChoice = scanner.nextInt();
 
         switch (menuChoice) {
@@ -29,6 +29,12 @@ public class Main {
             case 4:
                 averageGrade();
             case 5:
+                highestGrade();
+            case 6:
+                lowestGrade();
+            case 7:
+                passFailReport();
+            case 8:
                 running = false;
                 System.out.println("Goodbye");
                 break;
@@ -69,5 +75,17 @@ public class Main {
 
     public static void averageGrade() {
         manager.averageGrade();
+    }
+
+    public static void highestGrade() {
+        manager.highestGrade();
+    }
+
+    public static void lowestGrade() {
+        manager.lowestGrade();
+    }
+
+    public static void passFailReport() {
+        manager.passFailReport();
     }
 }

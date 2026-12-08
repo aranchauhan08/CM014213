@@ -53,6 +53,64 @@ public class GradeManager {
         average = average / studentCount;
         }
         System.out.println(average);
-
     }
+
+
+    public void highestGrade() {
+        if (studentCount == 0) {
+            System.out.println("No students available.");
+            return;
+        }
+
+        Student highest = students[0];
+
+        for (int i = 1; i < studentCount; i++) {
+            if (students[i].getGrade() > highest.getGrade()) {
+                highest = students[i];
+            }
+        }
+
+        System.out.println("\nHighest Grade: ");
+        System.out.println(highest.getName() + " - " + highest.getGrade());
+        }
+
+    public void lowestGrade() {
+        if (studentCount == 0) {
+            System.out.println("No students available.");
+            return;
+        }
+
+        Student lowest = students[0];
+
+        for (int i = 1; i < studentCount; i++) {
+            if (students[i].getGrade() < lowest.getGrade()) {
+                lowest = students[i];
+            }
+        }
+
+        System.out.println("\nLowest Grade: ");
+        System.out.println(lowest.getName() + " - " + lowest.getGrade());
+    }
+
+    public void passFailReport() {
+        if(studentCount == 0) {
+            System.out.println("No students available.");
+            return;
+        }
+
+        System.out.println("\nPassed Students:");
+
+        for (int i = 0; i < studentCount; i++) {
+            if (students[i].getGrade() >= 60) {
+                System.out.println(students[i].getName() + " - " + students[i].getGrade());
+            }
+        }
+
+        for (int i = 0; i < studentCount; i++) {
+            if (students[i].getGrade() < 60) {
+                System.out.println(students[i].getName() + " - " + students[i].getGrade());
+            };
+        }
+    }
+
 }
