@@ -62,4 +62,15 @@ public class GradeManagerTest {
 
         assertNull(manager.findHighestGrade());
     }
+
+    @Test
+    public void testPassFailBoudnary() {
+        Student failedStudent = new Student("Bob", 59);
+        Student passedStudent = new Student("Aran", 60);
+        Student highStudent = new Student("Sarah", 100);
+
+        assertFalse(failedStudent.hasPassed());
+        assertTrue(passedStudent.hasPassed());
+        assertTrue(highStudent.hasPassed());
+    }
 }

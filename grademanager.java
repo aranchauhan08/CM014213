@@ -160,7 +160,7 @@ public class GradeManager {
         System.out.println("\nPassed Students:");
 
         for (int i = 0; i < studentCount; i++) {
-            if (students[i].getGrade() >= 60) {
+            if (students[i].hasPassed()) {
                 System.out.println(students[i].getName() + " - " + students[i].getGrade());
             }
         }
@@ -168,7 +168,7 @@ public class GradeManager {
 
         System.out.println("\nFailed Students: ");
         for (int i = 0; i < studentCount; i++) {
-            if (students[i].getGrade() < 60) {
+            if (!students[i].hasPassed()) {
                 System.out.println(students[i].getName() + " - " + students[i].getGrade());
             };
         }

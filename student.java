@@ -15,5 +15,8 @@ public class Student {
         return grade;
     }
 
+    public boolean hasPassed() {
+        return grade >= 60;
+    }
     
 }
