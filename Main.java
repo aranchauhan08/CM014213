@@ -56,6 +56,12 @@ public class Main {
     }
     
     public static void addStudent() {
+
+        if (studentCount >= students.length) {
+            System.out.println("Student limit reached. Cannot add more students.");
+            return;
+        }
+
         Scanner scanner = new Scanner(System.in);
         String name;
 
@@ -72,7 +78,6 @@ public class Main {
 
 
         int grade;
-
         while (true) {
             System.out.print("Enter student grade (0-100): ");
 
