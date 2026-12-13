@@ -1,8 +1,6 @@
 import java.util.Scanner;
 
 public class Main {
-    static Student[] students = new Student[100];
-    static int studentCount = 0;
     static GradeManager manager = new GradeManager();
     
     
@@ -57,10 +55,7 @@ public class Main {
     
     public static void addStudent() {
 
-        if (studentCount >= students.length) {
-            System.out.println("Student limit reached. Cannot add more students.");
-            return;
-        }
+        
 
         Scanner scanner = new Scanner(System.in);
         String name;

@@ -5,7 +5,10 @@ public class GradeManager {
     private int studentCount = 0;
 
     public void addStudent(String name, int grade){
-
+        if (studentCount >= students.length) {
+            System.out.println("Student limit reached. Cannot add more students.");
+            return;
+        }
 
         students[studentCount] = new Student(name, grade);
         studentCount++;
@@ -94,7 +97,7 @@ public class GradeManager {
             System.out.println("No students available.");
             return;
         }
-        
+
         if (studentCount == 0) {
             System.out.println("No students available.");
             return;
