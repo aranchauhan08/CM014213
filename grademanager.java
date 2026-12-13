@@ -64,14 +64,31 @@ public class GradeManager {
             return;
         }
 
-        System.out.println("\nAverage Grade:");
-        float average = 0;
-        for (int i = 0; i < studentCount; i++) {
-            average = average + students[i].getGrade();
-        }
-        average = average / studentCount;
-        System.out.println(average);
+        System.out.println("Average Grade: " + calculateAverage());
+
+        // System.out.println("\nAverage Grade:");
+        // float average = 0;
+        // for (int i = 0; i < studentCount; i++) {
+        //     average = average + students[i].getGrade();
+        // }
+        // average = average / studentCount;
+        // System.out.println(average);
     }
+
+    public double calculateAverage() {
+
+        if (studentCount == 0) {
+            return 0;
+        }
+
+        double total = 0;
+
+        for (int i = 0; i < studentCount; i++) {
+            total += students[i].getGrade();
+        }
+
+        return total / studentCount;
+    } 
 
 
     public void highestGrade() {
