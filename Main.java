@@ -1,6 +1,7 @@
 import java.util.Scanner;
 
 public class Main {
+    static Scanner scanner = new Scanner(System.in);
     static GradeManager manager = new GradeManager();
     
     
@@ -9,55 +10,49 @@ public class Main {
         boolean running = true;
 
         while (running) {
+            System.out.print("======Student Grade Manager========\n\n     [1] Add Student\n     [2] View Students\n     [3] Search Student\n     [4] Average Grade\n     [5] Highest Grade\n     [6] Lowest Grade\n     [7] Pass/Fail Report\n     [8] Exit\n");
+            
+            if (!scanner.hasNextInt()) {
+                System.out.println("Please enter a number between 1 and 8.");
+                scanner.nextLine();
+                continue;
+            }
+            int menuChoice = scanner.nextInt();
 
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("======Student Grade Manager========\n\n     [1] Add Student\n     [2] View Students\n     [3] Search Student\n     [4] Average Grade\n     [5] Highest Grade\n     [6] Lowest Grade\n     [7] Pass/Fail Report\n     [8] Exit\n");
-        
-        if (!scanner.hasNextInt()) {
-            System.out.println("Please enter a number between 1 and 8.");
-            scanner.nextLine();
-            continue;
-        }
-        int menuChoice = scanner.nextInt();
+            switch (menuChoice) {
+                case 1:
+                    addStudent();
+                    break;
+                case 2:
+                    viewStudents();
+                    break;
+                case 3:
+                    searchStudent();
+                    break;
+                case 4:
+                    averageGrade();
+                    break;
+                case 5:
+                    highestGrade();
+                    break;
+                case 6:
+                    lowestGrade();
+                    break;
+                case 7:
+                    passFailReport();
+                    break;
+                case 8:
+                    running = false;
+                    System.out.println("Goodbye");
+                    break;
+                default:
+                    System.out.println("Invalid option.");
 
-        switch (menuChoice) {
-            case 1:
-                addStudent();
-                break;
-            case 2:
-                viewStudents();
-                break;
-            case 3:
-                searchStudent();
-                break;
-            case 4:
-                averageGrade();
-                break;
-            case 5:
-                highestGrade();
-                break;
-            case 6:
-                lowestGrade();
-                break;
-            case 7:
-                passFailReport();
-                break;
-            case 8:
-                running = false;
-                System.out.println("Goodbye");
-                break;
-            default:
-                System.out.println("Invalid option.");
-
-        }
+            }
         }
     }
     
     public static void addStudent() {
-
-        
-
-        Scanner scanner = new Scanner(System.in);
         String name;
 
 
@@ -100,7 +95,6 @@ public class Main {
     }
 
     public static void searchStudent() {
-        Scanner scanner = new Scanner(System.in);
         String searchName;
         do{
             System.out.println("Enter student name to search: ");
