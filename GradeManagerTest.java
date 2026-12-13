@@ -1,4 +1,6 @@
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class GradeManagerTest {
@@ -72,5 +74,20 @@ public class GradeManagerTest {
         assertFalse(failedStudent.hasPassed());
         assertTrue(passedStudent.hasPassed());
         assertTrue(highStudent.hasPassed());
+    }
+
+    @Test
+    public void testStudentLimit() {
+        GradeManager manager = new GradeManager();
+
+        for (int i = 1; i <= 100; i++) {
+            manager.addStudent("Student" + i, 80);
+        }
+
+        assertEquals(100, manager.getStudentCount());
+
+        manager.addStudent("Student101", 80);
+
+        assertEquals(100, manager.getStudentCount());
     }
 }

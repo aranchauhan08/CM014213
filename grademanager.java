@@ -174,4 +174,8 @@ public class GradeManager {
         }
     }
 
+    public int getStudentCount() {
+        return studentCount;
+    }
+
 }
