@@ -68,7 +68,7 @@ public class Main {
 
         do {
             System.out.print("Enter student name: ");
-            name = scanner.nextLine();
+            name = scanner.nextLine().trim();
 
             if (name.isEmpty()) {
                 System.out.println("Student name cannot be empty.");
@@ -97,7 +97,7 @@ public class Main {
 
         }
 
-        manager.addStudent(name, grade);  
+        manager.addStudent(name, grade);
     }
 
     public static void viewStudents() {
