@@ -24,7 +24,7 @@ public class Main {
         while (running) {
             System.out.print("======Student Grade Manager========\n\n     [1] Add Student\n     [2] View Students\n     [3] Search Student\n     [4] Average Grade\n     [5] Highest Grade\n     [6] Lowest Grade\n     [7] Pass/Fail Report\n     [8] Exit\n");
             
-            //  This checks that the menu input is an integer beore reading it so that
+            //  This checks that the menu input is an integer before reading it so that
             //  the user is not met with an error message if they enter a string
             if (!scanner.hasNextInt()) {
                 System.out.println("Please enter a number between 1 and 8.");
@@ -34,7 +34,7 @@ public class Main {
             int menuChoice = scanner.nextInt();
             scanner.nextLine();
             
-            //  The witch statement calls the method matching the user's choice
+            //  The switch statement calls the method matching the user's choice
             //  Each case uses break; so that following menu choices do not run after the user picks
             switch (menuChoice) {
                 case 1:
@@ -117,7 +117,7 @@ public class Main {
     public static void viewStudents() {
         //  Calls GradeManager to display all the stored students
         //  All students are stored in GradeManager to avoid keeping 
-        //  two seperate lists in different files
+        //  two separate lists in different files
         manager.viewStudents();
     }
 
@@ -132,7 +132,7 @@ public class Main {
                 System.out.println("Search name cannot be empty.");
             }
         } while (searchName.isEmpty());
-        //  The acutal search is performed by GradeManager so Main.java only handles
+        //  The actual search is performed by GradeManager so Main.java only handles
         //  user interaction
         manager.searchStudent(searchName);
     }
