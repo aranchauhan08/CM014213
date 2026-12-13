@@ -49,8 +49,8 @@ public class GradeManager {
         float average = 0;
         for (int i = 0; i < studentCount; i++) {
             average = average + students[i].getGrade();
-        average = average / studentCount;
         }
+        average = average / studentCount;
         System.out.println(average);
     }
 

@@ -28,12 +28,16 @@ public class Main {
                 break;
             case 4:
                 averageGrade();
+                break;
             case 5:
                 highestGrade();
+                break;
             case 6:
                 lowestGrade();
+                break;
             case 7:
                 passFailReport();
+                break;
             case 8:
                 running = false;
                 System.out.println("Goodbye");
@@ -47,9 +51,18 @@ public class Main {
     
     public static void addStudent() {
         Scanner scanner = new Scanner(System.in);
+        String name;
 
-        System.out.print("Enter student name: ");
-        String name = scanner.nextLine();
+
+        do {
+            System.out.print("Enter student name: ");
+            name = scanner.nextLine();
+
+            if (name.isEmpty()) {
+                System.out.println("Student name cannot be empty.");
+            }
+        } while (name.isEmpty());
+        
 
         System.out.print("Enter student grade: ");
         while (!scanner.hasNextInt()) {
