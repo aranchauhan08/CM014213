@@ -124,7 +124,7 @@ public class Main {
     public static void searchStudent() {
         //  Collects the name to search for and rejects any empty input
         String searchName;
-        do{
+        do {
             System.out.println("Enter student name to search: ");
             searchName = scanner.nextLine().trim();
 
