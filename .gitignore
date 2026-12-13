@@ -1,0 +1,12 @@
+# Ignore compiled Java files
+*.class
+
+# Ignore temporary Excel files
+~$*.xlsx
+
+# Ignore VS Code workspace settings
+.vscode/
+
+# Ignore Java build folders
+bin/
+out/
