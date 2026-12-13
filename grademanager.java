@@ -1,4 +1,4 @@
-//  The GradeManager class is responsible for storing and maanaging 
+//  The GradeManager class is responsible for storing and managing 
 //  student records. It provides all the methods to add, search, 
 //  display and all the calculations to do with their grades.
 public class GradeManager {
@@ -79,7 +79,7 @@ public class GradeManager {
 
     public void averageGrade() {
         //  Displays the class average
-        //  The calculation for the average is handled by a seperate method so the logic
+        //  The calculation for the average is handled by a separate method so the logic
         //  can be used by the menu and automated tests
         if (studentCount == 0) {
             System.out.println("No students available.");
@@ -90,7 +90,7 @@ public class GradeManager {
     }
 
     public double calculateAverage() {
-        //  Calculates the average by adding all stored grade and then
+        //  Calculates the average by adding all stored grades and then
         //  dividing the total by the number of students;
 
         //  Returns 0 if the list is empty to avoid dividing by 0
@@ -110,7 +110,7 @@ public class GradeManager {
 
     public void highestGrade() {
         //  Displays the student with the highest grade
-        //  Uses findHighestGrade() to keep calculation and output seperate
+        //  Uses findHighestGrade() to keep calculation and output separate
         Student highest = findHighestGrade();
 
         if (highest == null) {
@@ -131,7 +131,7 @@ public class GradeManager {
         Student highest = students[0];
 
         //  Each remaining grade is compared against the current highest
-        //  updating the result whenever ahigher grade is found
+        //  updating the result whenever a higher grade is found
         for (int i = 1; i < studentCount; i++) {
             if (students[i].getGrade() > highest.getGrade()) {
                 highest = students[i];
@@ -143,7 +143,7 @@ public class GradeManager {
 
     public void lowestGrade() {
         //  Displays the student with the lowest grade
-        //  Uses findLowestGrade() to keep calculations and output seperate, same as highestGrade()
+        //  Uses findLowestGrade() to keep calculations and output separate, same as highestGrade()
         Student lowest = findLowestGrade();
         
         if (lowest == null) {
@@ -176,7 +176,7 @@ public class GradeManager {
     }
 
     public void passFailReport() {
-        //  Produces a report showing all passing and faiing students
+        //  Produces a report showing all passing and failng students
 
 
         if(studentCount == 0) {
@@ -187,7 +187,7 @@ public class GradeManager {
         System.out.println("\nPassed Students:");
         //  First loop to show the students who have passed
         for (int i = 0; i < studentCount; i++) {
-            //  Uses hasPassed() from the student object to ensure the same passmark is used
+            //  Uses hasPassed() from the student object to ensure the same pass mark is used
             if (students[i].hasPassed()) {
                 System.out.println(students[i].getName() + " - " + students[i].getGrade());
             }
