@@ -64,12 +64,27 @@ public class Main {
         } while (name.isEmpty());
         
 
-        System.out.print("Enter student grade: ");
-        while (!scanner.hasNextInt()) {
-            System.out.println("Please enter a valid number: ");
-            scanner.next();
+
+        int grade;
+
+        while (true) {
+            System.out.print("Enter student grade (0-100): ");
+
+            if (!scanner.hasNextInt()) {
+                System.out.println("Please enter a valid number: ");
+                scanner.next();
+                continue;
+            }
+
+            grade = scanner.nextInt();
+            scanner.nextLine();
+            
+            if (grade >= 0 && grade <= 100) {
+                break;
+            }
+            System.out.println("Grade must be between 0 and 100.");
+
         }
-        int grade = scanner.nextInt();
 
         manager.addStudent(name, grade);  
     }
