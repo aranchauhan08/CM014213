@@ -106,8 +106,15 @@ public class Main {
 
     public static void searchStudent() {
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Enter student name to search: ");
-        String searchName = scanner.nextLine();
+        String searchName;
+        do{
+            System.out.println("Enter student name to search: ");
+            searchName = scanner.nextLine().trim();
+
+            if (searchName.isEmpty()) {
+                System.out.println("Search name cannot be empty.");
+            }
+        } while (searchName.isEmpty());
 
         manager.searchStudent(searchName);
     }
