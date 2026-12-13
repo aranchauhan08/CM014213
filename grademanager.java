@@ -15,6 +15,11 @@ public class GradeManager {
     public void viewStudents() {
         System.out.println("\nCurrent Students: ");
 
+        if (studentCount == 0) {
+            System.out.println("No students available.");
+            return;
+        }
+
         for (int i = 0; i < studentCount; i++) {
             System.out.println(
                 students[i].getName()
@@ -27,6 +32,12 @@ public class GradeManager {
 
     public void searchStudent(String searchName) {
         boolean found = false;
+
+        if (studentCount == 0) {
+            System.out.println("No students available.");
+            return;
+        }
+
         for (int i = 0; i < studentCount; i++) {
             if (students[i].getName().equalsIgnoreCase(searchName)) {
                 System.out.println("\nStudent Found:");
@@ -45,6 +56,11 @@ public class GradeManager {
     }
 
     public void averageGrade() {
+        if (studentCount == 0) {
+            System.out.println("No students available.");
+            return;
+        }
+
         System.out.println("\nAverage Grade:");
         float average = 0;
         for (int i = 0; i < studentCount; i++) {
@@ -74,6 +90,11 @@ public class GradeManager {
         }
 
     public void lowestGrade() {
+        if (studentCount == 0) {
+            System.out.println("No students available.");
+            return;
+        }
+        
         if (studentCount == 0) {
             System.out.println("No students available.");
             return;
