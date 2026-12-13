@@ -1,8 +1,8 @@
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-//  This calss contains automated JUnit tests for the student and GradeManager
-//  classes. The tests check calcualations, student information and that boundary
+//  This class contains automated JUnit tests for the student and GradeManager
+//  classes. The tests check calculations, student information and that boundary
 //  conditions all behave correctly as expected
 
 public class GradeManagerTest {
@@ -31,7 +31,7 @@ public class GradeManagerTest {
 
     @Test
     public void testHighestGrade() {
-        //  Checks that the highet grade method returns the correct highest grade
+        //  Checks that the highest grade method returns the correct highest grade
         GradeManager manager = new GradeManager();
 
         manager.addStudent("Aran", 80);
@@ -47,7 +47,7 @@ public class GradeManagerTest {
     
     @Test
     public void testLowestGrade() {
-        //  Checsk that the lowest grade method returns the correct lowest grade
+        //  Checks that the lowest grade method returns the correct lowest grade
         GradeManager manager = new GradeManager();
 
         manager.addStudent("Aran", 80);
