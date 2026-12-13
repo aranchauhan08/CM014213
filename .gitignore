@@ -5,7 +5,7 @@
 ~$*.xlsx
 
 # Ignore VS Code workspace settings
-.vscode/
+#.vscode/
 
 # Ignore Java build folders
 bin/

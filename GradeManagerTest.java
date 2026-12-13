@@ -22,4 +22,44 @@ public class GradeManagerTest {
 
         assertEquals(80.0, manager.calculateAverage(), 0.001);
     }
+
+    @Test
+    public void testHighestGrade() {
+
+        GradeManager manager = new GradeManager();
+
+        manager.addStudent("Aran", 80);
+        manager.addStudent("Bob", 90);
+        manager.addStudent("Sarah", 70);
+
+        Student highest = manager.findHighestGrade();
+
+        assertNotNull(highest);
+        assertEquals("Bob", highest.getName());
+        assertEquals(90, highest.getGrade());
+    }
+    
+    @Test
+    public void testLowestGrade() {
+
+        GradeManager manager = new GradeManager();
+
+        manager.addStudent("Aran", 80);
+        manager.addStudent("Bob", 90);
+        manager.addStudent("Sarah", 70);
+
+        Student lowest = manager.findLowestGrade();
+
+        assertNotNull(lowest);
+        assertEquals("Sarah", lowest.getName());
+        assertEquals(70, lowest.getGrade());
+    }
+
+    @Test
+    public void testHighestGradeWithNoStudents() {
+
+        GradeManager manager = new GradeManager();
+
+        assertNull(manager.findHighestGrade());
+    }
 }

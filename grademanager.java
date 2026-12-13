@@ -92,9 +92,22 @@ public class GradeManager {
 
 
     public void highestGrade() {
-        if (studentCount == 0) {
+
+        Student highest = findHighestGrade();
+
+        if (highest == null) {
             System.out.println("No students available.");
             return;
+        }
+
+        System.out.println("\nHighest Grade: ");
+        System.out.println(highest.getName() + " - " + highest.getGrade());
+        }
+
+    public Student findHighestGrade() {
+
+        if (studentCount == 0) {
+            return null;
         }
 
         Student highest = students[0];
@@ -105,19 +118,26 @@ public class GradeManager {
             }
         }
 
-        System.out.println("\nHighest Grade: ");
-        System.out.println(highest.getName() + " - " + highest.getGrade());
-        }
+        return highest;
+    }
 
     public void lowestGrade() {
-        if (studentCount == 0) {
+        
+        Student lowest = findLowestGrade();
+        
+        if (lowest == null) {
             System.out.println("No students available.");
             return;
         }
 
+        System.out.println("\nLowest Grade: ");
+        System.out.println(lowest.getName() + " - " + lowest.getGrade());
+    }
+
+    public Student findLowestGrade() {
+
         if (studentCount == 0) {
-            System.out.println("No students available.");
-            return;
+            return null;
         }
 
         Student lowest = students[0];
@@ -128,8 +148,7 @@ public class GradeManager {
             }
         }
 
-        System.out.println("\nLowest Grade: ");
-        System.out.println(lowest.getName() + " - " + lowest.getGrade());
+        return lowest;
     }
 
     public void passFailReport() {
