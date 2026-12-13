@@ -9,7 +9,6 @@ public class GradeManager {
 
         students[studentCount] = new Student(name, grade);
         studentCount++;
-
         System.out.println("Student added successfully");
     }
 
@@ -106,6 +105,8 @@ public class GradeManager {
             }
         }
 
+
+        System.out.println("\nFailed Students: ");
         for (int i = 0; i < studentCount; i++) {
             if (students[i].getGrade() < 60) {
                 System.out.println(students[i].getName() + " - " + students[i].getGrade());
