@@ -1,10 +1,20 @@
-
+//  The GradeManager class is responsible for storing and maanaging 
+//  student records. It provides all the methods to add, search, 
+//  display and all the calculations to do with their grades.
 public class GradeManager {
     
+    //This array used to store up to 100 Student Objects
     private Student[] students = new Student[100];
+    //  studentCount is used to track how many of the 100 spaces 
+    //  inside the array are currently being used
     private int studentCount = 0;
 
-    public void addStudent(String name, int grade){
+    public void addStudent(String name, int grade) {
+        //  Adds a new student to the array
+
+        //  This if statement is a capacity check to see if the 
+        //  student array is full, so that the user cannot add a 101st 
+        //  student and so you do not get an error for the index being out of range
         if (studentCount >= students.length) {
             System.out.println("Student limit reached. Cannot add more students.");
             return;
@@ -16,13 +26,17 @@ public class GradeManager {
     }
 
     public void viewStudents() {
-        System.out.println("\nCurrent Students: ");
+        //Displays all stored students in the array
 
+        //This checks if the array is empty and prevents displaying a blank report
         if (studentCount == 0) {
             System.out.println("No students available.");
             return;
         }
 
+        System.out.println("\nCurrent Students: ");
+        //  studentCount ensures that only occupied spaces within the student array 
+        //  are read and printed
         for (int i = 0; i < studentCount; i++) {
             System.out.println(
                 students[i].getName()
@@ -34,6 +48,7 @@ public class GradeManager {
     
 
     public void searchStudent(String searchName) {
+        //Searches the stored students by name
         boolean found = false;
 
         if (studentCount == 0) {
@@ -42,6 +57,10 @@ public class GradeManager {
         }
 
         for (int i = 0; i < studentCount; i++) {
+
+            //  equalsIgnoreCase() means the search is not search for the name is not
+            //  case sensitive
+            //  The search stops at the first match to avoid unnecessary comparisons
             if (students[i].getName().equalsIgnoreCase(searchName)) {
                 System.out.println("\nStudent Found:");
                 System.out.println(
@@ -59,6 +78,9 @@ public class GradeManager {
     }
 
     public void averageGrade() {
+        //  Displays the class average
+        //  The calculation for the average is handled by a seperate method so the logic
+        //  can be used by the menu and automated tests
         if (studentCount == 0) {
             System.out.println("No students available.");
             return;
@@ -68,7 +90,10 @@ public class GradeManager {
     }
 
     public double calculateAverage() {
+        //  Calculates the average by adding all stored grade and then
+        //  dividing the total by the number of students;
 
+        //  Returns 0 if the list is empty to avoid dividing by 0
         if (studentCount == 0) {
             return 0;
         }
@@ -84,7 +109,8 @@ public class GradeManager {
 
 
     public void highestGrade() {
-
+        //  Displays the student with the highest grade
+        //  Uses findHighestGrade() to keep calculation and output seperate
         Student highest = findHighestGrade();
 
         if (highest == null) {
@@ -97,13 +123,15 @@ public class GradeManager {
         }
 
     public Student findHighestGrade() {
-
+        //Returns null if no students have been added yet
         if (studentCount == 0) {
             return null;
         }
-
+        //  Starts with the first student as the highest
         Student highest = students[0];
 
+        //  Each remaining grade is compared against the current highest
+        //  updating the result whenever ahigher grade is found
         for (int i = 1; i < studentCount; i++) {
             if (students[i].getGrade() > highest.getGrade()) {
                 highest = students[i];
@@ -114,7 +142,8 @@ public class GradeManager {
     }
 
     public void lowestGrade() {
-        
+        //  Displays the student with the lowest grade
+        //  Uses findLowestGrade() to keep calculations and output seperate, same as highestGrade()
         Student lowest = findLowestGrade();
         
         if (lowest == null) {
@@ -127,13 +156,16 @@ public class GradeManager {
     }
 
     public Student findLowestGrade() {
-
+        //Returns null if the student array is empty
         if (studentCount == 0) {
             return null;
         }
 
+        //  Starts with the first student as the lowest
         Student lowest = students[0];
 
+        //  Remaining students are checked for a lower grade, updating lowest when a
+        //  lower grade is found
         for (int i = 1; i < studentCount; i++) {
             if (students[i].getGrade() < lowest.getGrade()) {
                 lowest = students[i];
@@ -144,14 +176,18 @@ public class GradeManager {
     }
 
     public void passFailReport() {
+        //  Produces a report showing all passing and faiing students
+
+
         if(studentCount == 0) {
             System.out.println("No students available.");
             return;
         }
 
         System.out.println("\nPassed Students:");
-
+        //  First loop to show the students who have passed
         for (int i = 0; i < studentCount; i++) {
+            //  Uses hasPassed() from the student object to ensure the same passmark is used
             if (students[i].hasPassed()) {
                 System.out.println(students[i].getName() + " - " + students[i].getGrade());
             }
@@ -162,11 +198,13 @@ public class GradeManager {
         for (int i = 0; i < studentCount; i++) {
             if (!students[i].hasPassed()) {
                 System.out.println(students[i].getName() + " - " + students[i].getGrade());
-            };
+            }
         }
     }
 
     public int getStudentCount() {
+        //  returns the total StudentCount, added for the use of the JUnit tests
+        //  to be able to test for capacity, when you try to add a 101st student
         return studentCount;
     }
 
