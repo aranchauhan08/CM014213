@@ -79,3 +79,9 @@ I used 7 tests:
 The JUnit tests can be run using the two following commands in order in the terminal
 1. javac -cp "lib/*" -d bin src/model/Student.java src/service/GradeManager.java src/app/Main.java test/GradeManagerTest.java
 2. java -jar lib/junit-platform-console-standalone-1.14.4.jar execute --class-path bin --select-class GradeManagerTest
+
+
+# Github Link
+https://github.com/aranchauhan08/CM014213
+
+Also added a file called GitHistory.txt which is a text file showing all my commits timestamped
