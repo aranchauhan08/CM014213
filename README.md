@@ -14,8 +14,8 @@ The project includes many different features including:
 1. Add Student: Allows the user to enter a student's name and grade. Where an empty name entered and a grade outside of 0-100 is rejected instead of giving an error
 2. View Students: Displays all the students in the array, if there are no students in the array it will return saying empty list
 3. Search Student: Allows the user to search for any student by name. The search was made so that it is not case sensitive, and a user cannot search for an empty name
-4. Average Grade: Calculates the average grade of all stored students. This uses two different methods. One to display the average grade and a seperate method to calculate the average grade
-5. Highest Grade: Identifies and displays the student with the highest grade. Once again using two seperate functions, one to find the higest grade and one to display the highest grade
+4. Average Grade: Calculates the average grade of all stored students. This uses two different methods. One to display the average grade and a separate method to calculate the average grade
+5. Highest Grade: Identifies and displays the student with the highest grade. Once again using two separate functions, one to find the highest grade and one to display the highest grade
 6. Lowest Grade: Same as the highest grade but for the lowest grade instead. Still using two different methods
 7. Pass/Fail Report: Displays all passing students who scored a mark of 60 or above, followed by all failing students
 8. Exit: Lets the user close the application and break the loop
@@ -47,7 +47,7 @@ GradeManagerTest.java
 Contains automated JUnit tests which are used to verify that everything in the code works including boundary conditions, like testing that adding a 101st student does not break the program
 
 TestSheet
-Contains the manual test plan, including test inputs, expected results, actual results and if the test passed or failed. Also incldues a screenshot of the JUnit tests all succeeding
+Contains the manual test plan, including test inputs, expected results, actual results and if the test passed or failed. Also includes a screenshot of the JUnit tests all succeeding
 
 
 # Testing
