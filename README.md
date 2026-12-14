@@ -27,23 +27,23 @@ Requirements are:
 
 Open the terminal inside the project file and run these two lines
 
-1. javac Main.java Student.java GradeManager.java
+1. javac -d bin src/model/Student.java src/service/GradeManager.java src/app/Main.java
 2. java Main
 
 
 # Project Structure
-The program is split into seperate classes, each with a specific job
+The program is split into packages, each class has a specific job
 
-Main.java:
+src/app/Main.java:
 Handles all the user interaction, displays the menu, validates inputs and runs the main loop. It calls from GradeManager in order to perform any methods
 
-Student.java:
+src/model/Student.java:
 Represents as an individual student. Stores the student's name and grade, and has a method to determine whether the student passes or fails, which returns as True or False
 
-GradeManager.java
+src/service/GradeManager.java
 Manages all student records using an array with a capacity of 100 students. Contains all the methods for adding, viewing, searching, calculating, highest and lowest grades, and generating the pass/fail report
 
-GradeManagerTest.java
+test/GradeManagerTest.java
 Contains automated JUnit tests which are used to verify that everything in the code works including boundary conditions, like testing that adding a 101st student does not break the program
 
 TestSheet
@@ -77,5 +77,5 @@ I used 7 tests:
 
 # JUnit Tests
 The JUnit tests can be run using the two following commands in order in the terminal
-1. javac -cp ".;lib/*" Student.java GradeManager.java GradeManagerTest.java
-2. java -jar lib/junit-platform-console-standalone-1.14.4.jar execute --class-path . --select-class GradeManagerTest
+1. javac -cp "lib/*" -d bin src/model/Student.java src/service/GradeManager.java src/app/Main.java test/GradeManagerTest.java
+2. java -jar lib/junit-platform-console-standalone-1.14.4.jar execute --class-path bin --select-class GradeManagerTest
