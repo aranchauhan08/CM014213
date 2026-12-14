@@ -1,6 +1,10 @@
+package service;
 //  The GradeManager class is responsible for storing and managing 
 //  student records. It provides all the methods to add, search, 
 //  display and all the calculations to do with their grades.
+
+import model.Student;
+
 public class GradeManager {
     
     //This array used to store up to 100 Student Objects

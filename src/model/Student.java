@@ -1,7 +1,5 @@
-//  The Student class represents an individual student. 
-//  In which the students name and grade are stored and also gives 
-//  the method to access the name and grade and also to check whether 
-//  they have passed
+package model;
+
 
 public class Student {
 

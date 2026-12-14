@@ -1,3 +1,8 @@
+package test;
+
+import model.Student;
+import service.GradeManager;
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

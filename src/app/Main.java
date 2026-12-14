@@ -1,4 +1,7 @@
+package app;
+
 import java.util.Scanner;
+import service.GradeManager;
 
 //  The Main class handles user interaction and controls the program
 //  It displays the menu, collects and checks user inputs,
