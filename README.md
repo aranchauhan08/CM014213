@@ -6,7 +6,7 @@ The Student Grade Manager is an interactive java application created to allow us
 
 This program uses a menu interface and includes input error handling to prevent invalid inputs from being entered
 
-The program makes use of many programming concepts such as, arrays, loops, selection statements, methods and objcet-oriented programming.
+The program makes use of many programming concepts such as, arrays, loops, selection statements, methods and object-oriented programming.
 
 # Features
 The project includes many different features including:
@@ -25,14 +25,57 @@ Requirements are:
 1. Java Development Kit (JDK)
 2. JUnit 5 for the automated testing in GradeManagerTest.java
 
+Open the terminal inside the project file and run these two lines
 
+1. javac Main.java Student.java GradeManager.java
+2. java Main
+
+
+# Project Structure
+The program is split into seperate classes, each with a specific job
+
+Main.java:
+Handles all the user interaction, displays the menu, validates inputs and runs the main loop. It calls from GradeManager in order to perform any methods
+
+Student.java:
+Represents as an individual student. Stores the student's name and grade, and has a method to determine whether the student passes or fails, which returns as True or False
+
+GradeManager.java
+Manages all student records using an array with a capacity of 100 students. Contains all the methods for adding, viewing, searching, calculating, highest and lowest grades, and generating the pass/fail report
+
+GradeManagerTest.java
+Contains automated JUnit tests which are used to verify that everything in the code works including boundary conditions, like testing that adding a 101st student does not break the program
+
+TestSheet
+Contains the manual test plan, including test inputs, expected results, actual results and if the test passed or failed. Also incldues a screenshot of the JUnit tests all succeeding
+
+
+# Testing
+The app has been tested using both manual and automated JUnit tests.
+
+Manual Testing:
+A manual test plan is in TestSheet
+The plan covers:
+1. Normal inputs
+2. Invalid inuts
+3. Boundary values
+4. Empty student lists
+5. Searching for students
+6. Calculating the grade
+7. Pass/Fail reporting
+
+Automated Testing
+JUnit 5 was used to automatically test important functionalities.
+I used 7 tests:
+1. Average grade test
+2. Pass fail boundary test
+3. Student creation test
+4. Lowest grade test
+5. Highest grade test with no students in list
+6. Student limit test
+7. Highest grade test
 
 # JUnit Tests
-
 The JUnit tests can be run using the two following commands in order in the terminal
-
-1.
-javac -cp ".;lib/*" Student.java GradeManager.java GradeManagerTest.java
-
-2.
-java -jar lib/junit-platform-console-standalone-1.14.4.jar execute --class-path . --select-class GradeManagerTest
+1. javac -cp ".;lib/*" Student.java GradeManager.java GradeManagerTest.java
+2. java -jar lib/junit-platform-console-standalone-1.14.4.jar execute --class-path . --select-class GradeManagerTest
